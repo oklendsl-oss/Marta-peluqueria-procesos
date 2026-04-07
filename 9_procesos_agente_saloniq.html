@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SALONIQ — Los 9 Procesos del Agente IA</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
+
+:root {
+  --purple: #534AB7;
+  --purple-light: #EEEDFE;
+  --purple-dark: #26215C;
+  --teal: #1D9E75;
+  --teal-light: #E1F5EE;
+  --teal-border: #9FE1CB;
+  --green: #3B6D11;
+  --green-light: #EAF3DE;
+  --green-border: #639922;
+  --amber: #854F0B;
+  --amber-light: #FAEEDA;
+  --amber-border: #FAC775;
+  --coral: #993C1D;
+  --coral-light: #FAECE7;
+  --coral-border: #F0997B;
+  --gray: #444441;
+  --gray-light: #F1EFE8;
+  --gray-border: #D3D1C7;
+  --text: #111827;
+  --text-muted: #6B7280;
+  --border: #E5E7EB;
+  --bg: #FAFAFA;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* COVER */
+.cover {
+  background: var(--purple-dark);
+  color: white;
+  padding: 56px 48px 44px;
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: '';
+  position: absolute;
+  top: -100px; right: -80px;
+  width: 340px; height: 340px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.07);
+}
+.cover::after {
+  content: '';
+  position: absolute;
+  bottom: -60px; left: 160px;
+  width: 220px; height: 220px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,.05);
+}
+.badge {
+  display: inline-block;
+  background: rgba(255,255,255,.12);
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 20px;
+  padding: 4px 14px;
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 18px;
+  position: relative;
+}
+.cover h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 38px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin-bottom: 10px;
+  position: relative;
+}
+.cover p {
+  font-size: 14px;
+  opacity: .65;
+  max-width: 500px;
+  line-height: 1.65;
+  position: relative;
+}
+.cover-stats {
+  display: flex;
+  gap: 36px;
+  margin-top: 32px;
+  position: relative;
+}
+.stat-num {
+  font-family: 'DM Serif Display', serif;
+  font-size: 32px;
+  display: block;
+  line-height: 1;
+}
+.stat-label {
+  font-size: 10px;
+  opacity: .55;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* LEGEND BAR */
+.legend-bar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 48px;
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 11px;
+  color: var(--text-muted);
+}
+.legend-bar strong {
+  color: var(--text);
+  font-weight: 500;
+  margin-right: 6px;
+}
+.li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ld {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.ld-em {
+  width: 12px; height: 12px;
+  border-radius: 3px;
+  border: 2px solid var(--green-border);
+  background: var(--green-light);
+  flex-shrink: 0;
+}
+
+/* MAIN */
+.main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 44px 40px 60px;
+}
+
+/* PROCESS SECTION */
+.process {
+  margin-bottom: 48px;
+  page-break-inside: avoid;
+}
+.process-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 2px solid var(--purple-light);
+}
+.process-num {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  background: var(--purple);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  flex-shrink: 0;
+}
+.process-info h2 {
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--purple-dark);
+  line-height: 1.25;
+  margin-bottom: 3px;
+}
+.process-trigger {
+  font-size: 11px;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* FLOW */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.step {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  margin-bottom: 3px;
+}
+.step-num {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 9px;
+}
+.step-body {
+  flex: 1;
+  padding: 11px 15px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+.step-title {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.step-sub {
+  font-size: 11px;
+  margin-top: 2px;
+  line-height: 1.5;
+  color: var(--text-muted);
+}
+.arrow {
+  padding: 1px 0 1px 40px;
+  color: #C9C7C0;
+  font-size: 16px;
+  line-height: 1.1;
+}
+
+/* Step types */
+.s-trigger .step-num { background: var(--gray-border); color: var(--gray); }
+.s-trigger .step-body { background: var(--gray-light); border-color: var(--gray-border); }
+.s-trigger .step-title { color: var(--gray); }
+
+.s-agent .step-num { background: #AFA9EC; color: var(--purple-dark); }
+.s-agent .step-body { background: var(--purple-light); border-color: #AFA9EC; }
+.s-agent .step-title { color: var(--purple-dark); }
+.s-agent .step-sub { color: var(--purple); }
+
+.s-service .step-num { background: var(--teal-border); color: #04342C; }
+.s-service .step-body { background: var(--teal-light); border-color: var(--teal-border); }
+.s-service .step-title { color: #085041; }
+.s-service .step-sub { color: var(--teal); }
+
+.s-decision .step-num { background: var(--amber-border); color: #412402; }
+.s-decision .step-body { background: var(--amber-light); border-color: var(--amber-border); }
+.s-decision .step-title { color: #633806; }
+.s-decision .step-sub { color: var(--amber); }
+
+.s-emanager .step-num { background: #97C459; color: #173404; font-size: 8px; letter-spacing: -.5px; }
+.s-emanager .step-body { background: var(--green-light); border: 2px solid var(--green-border); }
+.s-emanager .step-title { color: var(--green); font-weight: 600; }
+.s-emanager .step-sub { color: #3B6D11; }
+
+.s-alert .step-num { background: var(--coral-border); color: #4A1B0C; }
+.s-alert .step-body { background: var(--coral-light); border-color: var(--coral-border); }
+.s-alert .step-title { color: var(--coral); }
+.s-alert .step-sub { color: #993C1D; }
+
+/* BRANCHES */
+.branch-row {
+  display: flex;
+  gap: 8px;
+  padding-left: 40px;
+  margin: 3px 0;
+}
+.branch-card {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid;
+}
+.branch-label {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+.branch-title {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.branch-sub {
+  font-size: 10px;
+  margin-top: 3px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.b-em { background: var(--green-light); border-color: var(--green-border); }
+.b-em .branch-label { color: var(--green); }
+.b-em .branch-title { color: #27500A; }
+
+.b-no { background: var(--gray-light); border-color: var(--gray-border); }
+.b-no .branch-label { color: #5F5E5A; }
+.b-no .branch-title { color: var(--gray); }
+
+.b-al { background: var(--coral-light); border-color: var(--coral-border); }
+.b-al .branch-label { color: var(--coral); }
+.b-al .branch-title { color: #712B13; }
+
+.b-ag { background: var(--purple-light); border-color: #AFA9EC; }
+.b-ag .branch-label { color: var(--purple); }
+.b-ag .branch-title { color: var(--purple-dark); }
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 8px 0 48px;
+}
+
+/* FOOTER */
+.footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 11px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+@media print {
+  .cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .s-emanager .step-body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .process { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="badge">SALONIQ · Agente IA WhatsApp</div>
+  <h1>Los 9 procesos<br>del agente</h1>
+  <p>Cada proceso muestra exactamente cuándo y cómo el agente accede a eManager para leer la agenda, crear citas o cancelarlas en tiempo real.</p>
+  <div class="cover-stats">
+    <div>
+      <span class="stat-num">9</span>
+      <div class="stat-label">Procesos</div>
+    </div>
+    <div>
+      <span class="stat-num">24/7</span>
+      <div class="stat-label">Disponible</div>
+    </div>
+    <div>
+      <span class="stat-num">0</span>
+      <div class="stat-label">Intervención manual</div>
+    </div>
+    <div>
+      <span class="stat-num">eManager</span>
+      <div class="stat-label">Agenda real conectada</div>
+    </div>
+  </div>
+</div>
+
+<!-- LEGEND -->
+<div class="legend-bar">
+  <strong>Leyenda:</strong>
+  <div class="li"><div class="ld" style="background:#D3D1C7"></div>Trigger automático</div>
+  <div class="li"><div class="ld" style="background:#AFA9EC"></div>Agente IA (Claude)</div>
+  <div class="li"><div class="ld" style="background:#9FE1CB"></div>WhatsApp / Airtable</div>
+  <div class="li"><div class="ld" style="background:#FAC775"></div>Decisión</div>
+  <div class="li"><div class="ld-em"></div><strong>eManager</strong> vía Browserless</div>
+  <div class="li"><div class="ld" style="background:#F0997B"></div>Alerta a peluquera</div>
+</div>
+
+<div class="main">
+
+<!-- ══════════ PROCESO 1 ══════════ -->
+<div class="process">
+  <div class="process-header">
+    <div class="process-num">1</div>
+    <div class="process-info">
+      <h2>Agente WhatsApp — flujo principal</h2>
+      <div class="process-trigger">⚡ Trigger: cualquier mensaje entrante de WhatsApp</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="step s-trigger">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Cliente escribe un WhatsApp al salón</div>
+        <div class="step-sub">A cualquier hora del día, cualquier día</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Agente busca al cliente en Airtable</div>
+        <div class="step-sub">Por número de teléfono · Si no existe, crea su ficha automáticamente</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Lee el historial y entiende qué necesita</div>
+        <div class="step-sub">Últimos 20 mensajes de la conversación · Recuerda todo lo hablado antes</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-decision">
+      <div class="step-num">?</div>
+      <div class="step-body">
+        <div class="step-title">¿Qué quiere el cliente?</div>
+        <div class="step-sub">El agente decide la acción según el mensaje</div>
+      </div>
+    </div>
+    <div class="branch-row">
+      <div class="branch-card b-em">
+        <div class="branch-label">Reservar o cancelar</div>
+        <div class="branch-title">Necesita la agenda real</div>
+        <div class="branch-sub">→ va a eManager</div>
+      </div>
+      <div class="branch-card b-ag">
+        <div class="branch-label">Tiene una pregunta</div>
+        <div class="branch-title">Responde directamente</div>
+        <div class="branch-sub">Precios, horarios, info del salón</div>
+      </div>
+      <div class="branch-card b-al">
+        <div class="branch-label">No puede resolverlo</div>
+        <div class="branch-title">Escala a la peluquera</div>
+        <div class="branch-sub">Aviso inmediato por WhatsApp</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-emanager">
+      <div class="step-num">EM</div>
+      <div class="step-body">
+        <div class="step-title">eManager: consulta o modifica la agenda</div>
+        <div class="step-sub">Browserless abre Chrome en la nube · Entra en emanager.es con login automático · Lee huecos libres, crea la cita o la cancela · Solo cuando el cliente quiere reservar o cancelar</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">Prepara y envía la respuesta por WhatsApp</div>
+        <div class="step-sub">Con los datos reales de eManager · Tono cercano y personalizado</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <div class="step-title">Guarda el historial actualizado en Airtable</div>
+        <div class="step-sub">Para recordar la conversación la próxima vez</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-alert">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <div class="step-title">Si hay cita nueva → avisa a la peluquera</div>
+        <div class="step-sub">Nombre del cliente, servicio, día y hora · Para que lo revise en eManager</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════ PROCESO 2 ══════════ -->
+<div class="process">
+  <div class="process-header">
+    <div class="process-num">2</div>
+    <div class="process-info">
+      <h2>Captación de leads desde Meta Ads</h2>
+      <div class="process-trigger">⚡ Trigger: alguien rellena el formulario de un anuncio en Instagram o Facebook</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="step s-trigger">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Lead ve el anuncio y rellena el formulario</div>
+        <div class="step-sub">Sin salir de Instagram o Facebook · Deja nombre y teléfono</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">En menos de 2 minutos el agente le escribe</div>
+        <div class="step-sub">Automático · La peluquera no hace nada · Se presenta como Sofía del salón</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Pregunta qué servicio le interesa</div>
+        <div class="step-sub">"Hola Ana, soy Sofía del salón. ¿En qué te puedo ayudar?"</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-emanager">
+      <div class="step-num">EM</div>
+      <div class="step-body">
+        <div class="step-title">eManager: consulta huecos disponibles</div>
+        <div class="step-sub">Browserless lee la agenda real · Para el servicio pedido y su duración exacta · Devuelve horas libres reales</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">Propone 3 horarios · El cliente elige uno</div>
+        <div class="step-sub">Horarios reales de la agenda · No inventados · El cliente confirma con un mensaje</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-emanager">
+      <div class="step-num">EM</div>
+      <div class="step-body">
+        <div class="step-title">eManager: crea la cita confirmada</div>
+        <div class="step-sub">Browserless rellena el formulario en emanager.es · La cita queda registrada en la agenda real del salón</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <div class="step-title">Crea la ficha del nuevo cliente en Airtable</div>
+        <div class="step-sub">Con nombre, teléfono y de qué anuncio vino</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-alert">
+      <div class="step-num">8</div>
+      <div class="step-body">
+        <div class="step-title">Avisa a la peluquera</div>
+        <div class="step-sub">Nuevo lead convertido · La cita ya está creada en eManager · Solo necesita revisarla</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════ PROCESO 3 ══════════ -->
+<div class="process">
+  <div class="process-header">
+    <div class="process-num">3</div>
+    <div class="process-info">
+      <h2>Recordatorio 24h antes de la cita</h2>
+      <div class="process-trigger">⚡ Trigger: cada día a las 10:00 de la mañana</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="step s-trigger">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Cada día a las 10:00 el sistema se activa</div>
+        <div class="step-sub">Automático · Sin intervención humana</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-emanager">
+      <div class="step-num">EM</div>
+      <div class="step-body">
+        <div class="step-title">eManager: lee todas las citas del día siguiente</div>
+        <div class="step-sub">Browserless abre la agenda de mañana en emanager.es · Extrae nombre del cliente, hora y servicio de cada cita</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Genera un mensaje personalizado para cada cliente</div>
+        <div class="step-sub">"Hola Ana, mañana tienes tus mechas a las 11:00. ¿Confirmas?"</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Envía el WhatsApp de recordatorio</div>
+        <div class="step-sub">A cada cliente con cita · Con opción de confirmar o cancelar respondiendo</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-decision">
+      <div class="step-num">?</div>
+      <div class="step-body">
+        <div class="step-title">¿Cómo responde el cliente?</div>
+      </div>
+    </div>
+    <div class="branch-row">
+      <div class="branch-card b-ag">
+        <div class="branch-label">Confirma la cita</div>
+        <div class="branch-title">El agente da las gracias</div>
+        <div class="branch-sub">"Perfecto, te esperamos mañana"</div>
+      </div>
+      <div class="branch-card b-em">
+        <div class="branch-label">Cancela la cita</div>
+        <div class="branch-title">eManager: cancela la cita</div>
+        <div class="branch-sub">→ Avisa a la peluquera del hueco libre</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════ PROCESO 4 ══════════ -->
+<div class="process">
+  <div class="process-header">
+    <div class="process-num">4</div>
+    <div class="process-info">
+      <h2>Reactivación de clientes dormidos</h2>
+      <div class="process-trigger">⚡ Trigger: cada lunes a las 11:00</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="step s-trigger">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Cada lunes a las 11:00 el sistema se activa</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Busca en Airtable clientes sin cita</div>
+        <div class="step-sub">Que llevan más de 35 días sin venir al salón</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Genera un mensaje personalizado para cada uno</div>
+        <div class="step-sub">"¡Hola Ana! Hace tiempo que no te vemos por aquí..."</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Envía el WhatsApp · Solo una vez, sin spam</div>
+        <div class="step-sub">Se registra la fecha de contacto para no volver a escribir</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-decision">
+      <div class="step-num">?</div>
+      <div class="step-body">
+        <div class="step-title">¿Responde el cliente?</div>
+      </div>
+    </div>
+    <div class="branch-row">
+      <div class="branch-card b-em">
+        <div class="branch-label">Sí responde</div>
+        <div class="branch-title">eManager: consulta huecos</div>
+        <div class="branch-sub">→ Propone horarios → crea la cita</div>
+      </div>
+      <div class="branch-card b-no">
+        <div class="branch-label">No responde</div>
+        <div class="branch-title">No pasa nada</div>
+        <div class="branch-sub">Sin segundo mensaje · Sin presión</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════ PROCESO 5 ══════════ -->
+<div class="process">
+  <div class="process-header">
+    <div class="process-num">5</div>
+    <div class="process-info">
+      <h2>Post-visita — hacer al cliente recurrente</h2>
+      <div class="process-trigger">⚡ Trigger: 2 horas después de la hora de la cita</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="step s-trigger">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">2h después de la hora de la cita</div>
+        <div class="step-sub">Automático · Si la cita no fue cancelada, se asume que se realizó</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Mensaje de gracias + pide reseña en Google</div>
+        <div class="step-sub">"¡Gracias por tu visita, Ana!" + link directo a Google Business</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Ofrece reservar la próxima cita ya</div>
+        <div class="step-sub">"¿Te apunto para dentro de un mes? Así no te quedas sin hueco"</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-decision">
+      <div class="step-num">?</div>
+      <div class="step-body">
+        <div class="step-title">¿Quiere reservar la próxima cita?</div>
+      </div>
+    </div>
+    <div class="branch-row">
+      <div class="branch-card b-em">
+        <div class="branch-label">Sí quiere</div>
+        <div class="branch-title">eManager: consulta huecos</div>
+        <div class="branch-sub">→ Propone fecha → crea la próxima cita</div>
+      </div>
+      <div class="branch-card b-no">
+        <div class="branch-label">No por ahora</div>
+        <div class="branch-title">Fin del flujo</div>
+        <div class="branch-sub">Sin presión · Ya volverá</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════ PROCESO 6 ══════════ -->
+<div class="process">
+  <div class="process-header">
+    <div class="process-num">6</div>
+    <div class="process-info">
+      <h2>Felicitación de cumpleaños</h2>
+      <div class="process-trigger">⚡ Trigger: cada mañana revisa si algún cliente cumple años hoy</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="step s-trigger">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Cada mañana comprueba cumpleaños del día</div>
+        <div class="step-sub">Revisa Airtable: ¿alguien cumple años hoy?</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Genera mensaje de felicitación + oferta especial</div>
+        <div class="step-sub">Personalizada con el nombre y su servicio habitual</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Envía el WhatsApp a primera hora</div>
+        <div class="step-sub">"¡Feliz cumpleaños, Ana! Hoy tienes un regalo especial esperándote..."</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-decision">
+      <div class="step-num">?</div>
+      <div class="step-body">
+        <div class="step-title">¿Responde interesada?</div>
+      </div>
+    </div>
+    <div class="branch-row">
+      <div class="branch-card b-em">
+        <div class="branch-label">Sí quiere venir</div>
+        <div class="branch-title">eManager: consulta huecos</div>
+        <div class="branch-sub">→ Reserva la cita especial de cumpleaños</div>
+      </div>
+      <div class="branch-card b-no">
+        <div class="branch-label">No responde</div>
+        <div class="branch-title">Fin del flujo</div>
+        <div class="branch-sub">Ya recibió su felicitación</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════ PROCESO 7 ══════════ -->
+<div class="process">
+  <div class="process-header">
+    <div class="process-num">7</div>
+    <div class="process-info">
+      <h2>Lista de espera — hueco libre</h2>
+      <div class="process-trigger">⚡ Trigger: un cliente cancela una cita desde WhatsApp</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="step s-trigger">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Un cliente cancela su cita respondiendo al WA</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-emanager">
+      <div class="step-num">EM</div>
+      <div class="step-body">
+        <div class="step-title">eManager: cancela la cita y libera el hueco</div>
+        <div class="step-sub">Browserless entra en emanager.es y elimina la cita de la agenda</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Busca lista de espera en Airtable</div>
+        <div class="step-sub">¿Hay alguien esperando un hueco para ese día o franja horaria?</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Avisa al primero de la lista</div>
+        <div class="step-sub">"Ha salido un hueco para mañana a las 11:00, ¿lo quieres?"</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-decision">
+      <div class="step-num">?</div>
+      <div class="step-body">
+        <div class="step-title">¿Acepta el hueco?</div>
+      </div>
+    </div>
+    <div class="branch-row">
+      <div class="branch-card b-em">
+        <div class="branch-label">Sí acepta</div>
+        <div class="branch-title">eManager: crea su cita</div>
+        <div class="branch-sub">En el hueco liberado · Avisa a la peluquera</div>
+      </div>
+      <div class="branch-card b-no">
+        <div class="branch-label">No puede</div>
+        <div class="branch-title">Avisa al siguiente</div>
+        <div class="branch-sub">Repite el proceso con el segundo de la lista</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════ PROCESO 8 ══════════ -->
+<div class="process">
+  <div class="process-header">
+    <div class="process-num">8</div>
+    <div class="process-info">
+      <h2>Bono o saldo a punto de acabar</h2>
+      <div class="process-trigger">⚡ Trigger: cliente usa la penúltima sesión de su bono</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="step s-trigger">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Cliente usa la penúltima sesión del bono</div>
+        <div class="step-sub">El sistema lo detecta automáticamente en Airtable</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">WA: "Te queda 1 sesión, ¿renovamos?"</div>
+        <div class="step-sub">Con una pequeña ventaja por fidelidad · Tono amigable, sin presión</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-decision">
+      <div class="step-num">?</div>
+      <div class="step-body">
+        <div class="step-title">¿Acepta renovar el bono?</div>
+      </div>
+    </div>
+    <div class="branch-row">
+      <div class="branch-card b-em">
+        <div class="branch-label">Sí renueva</div>
+        <div class="branch-title">Gestiona la renovación</div>
+        <div class="branch-sub">→ eManager: consulta y crea próxima cita</div>
+      </div>
+      <div class="branch-card b-no">
+        <div class="branch-label">No por ahora</div>
+        <div class="branch-title">Fin del flujo</div>
+        <div class="branch-sub">Se quedará sin bono · Ya se reactivará</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ══════════ PROCESO 9 ══════════ -->
+<div class="process">
+  <div class="process-header">
+    <div class="process-num">9</div>
+    <div class="process-info">
+      <h2>Resumen semanal a la peluquera</h2>
+      <div class="process-trigger">⚡ Trigger: cada lunes a las 9:00, antes de abrir el salón</div>
+    </div>
+  </div>
+  <div class="flow">
+    <div class="step s-trigger">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Cada lunes a las 9:00 el sistema se activa</div>
+        <div class="step-sub">Antes de que abra el salón</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-emanager">
+      <div class="step-num">EM</div>
+      <div class="step-body">
+        <div class="step-title">eManager: lee la semana anterior completa</div>
+        <div class="step-sub">Browserless extrae: citas realizadas, huecos vacíos, horas con más ocupación, horas valle</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Lee Airtable: clientes y actividad del agente</div>
+        <div class="step-sub">Clientes nuevos captados, reactivaciones conseguidas, leads de Meta convertidos</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Claude analiza y genera el informe</div>
+        <div class="step-sub">Detecta patrones: horas valle, clientes que no vuelven, servicios con más demanda</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-service">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">Envía resumen WhatsApp a la peluquera</div>
+        <div class="step-sub">Breve, claro y accionable · Ingresos, citas, clientes nuevos, comparativa semana anterior</div>
+      </div>
+    </div>
+    <div class="arrow">↓</div>
+    <div class="step s-agent">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <div class="step-title">3 sugerencias concretas para esta semana</div>
+        <div class="step-sub">Ej: "El martes de 14-16h siempre está vacío, lanza una promo flash" · Basadas en datos reales de eManager</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /main -->
+
+<div class="footer">
+  SALONIQ — Sistema de Agente IA para Peluquerías · Los pasos en verde con borde son acciones reales sobre eManager vía Browserless
+</div>
+
+</body>
+</html>
